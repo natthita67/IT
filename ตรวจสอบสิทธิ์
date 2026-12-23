@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ตรวจสอบสิทธิ์ผู้ใช้งาน</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eaf3ff;
+    text-align: center;
+    padding: 50px 15px;
+}
+
+.container {
+    background: white;
+    max-width: 420px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #ccc;
+}
+
+h1 {
+    color: #1769aa;
+}
+
+button {
+    background: #1769aa;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>ตรวจสอบสิทธิ์</h1>
+    <h3>ระบบเช็กชื่อเข้าแถว</h3>
+
+    <p id="username"></p>
+    <p id="role"></p>
+
+    <div id="result"></div>
+
+    <br>
+    <button onclick="logout()">ออกจากระบบ</button>
+</div>
+
+<script>
+
+const userRole = sessionStorage.getItem("userRole");
+const username = sessionStorage.getItem("username");
+
+const result = document.getElementById("result");
+
+if (!userRole) {
+    alert("กรุณาเข้าสู่ระบบก่อน");
+    window.location.href = "index.html";
+} else {
+
+    document.getElementById("username").innerText =
+        "ผู้ใช้งาน: " + (username || "ไม่ระบุ");
+
+    document.getElementById("role").innerText =
+        "สิทธิ์: " + userRole;
+
+    if (userRole === "admin") {
+        result.innerHTML =
+            "คุณมีสิทธิ์ผู้ดูแลระบบ สามารถจัดการข้อมูลระบบได้";
+
+    } else if (userRole === "teacher") {
+        result.innerHTML =
+            "คุณมีสิทธิ์ครู สามารถตรวจสอบข้อมูลการเข้าแถวได้";
+
+    } else if (userRole === "student") {
+        result.innerHTML =
+            "คุณมีสิทธิ์นักเรียน สามารถตรวจสอบข้อมูลของตนเองได้";
+
+    } else {
+        result.innerHTML =
+            "ไม่มีสิทธิ์เข้าใช้งานระบบ";
+    }
+}
+
+function logout() {
+    sessionStorage.clear();
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>
