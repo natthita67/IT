@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบเช็คชื่อเข้าแถว</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🎓 ระบบเช็คชื่อเข้าแถว</h1>
+    <p>STUDENT ATTENDANCE SYSTEM</p>
+</header>
+
+<main>
+    <h2>ยินดีต้อนรับเข้าสู่ระบบ</h2>
+    <p>ระบบจัดการการเข้าแถวของนักเรียน</p>
+
+    <div class="menu">
+        <a href="scan.html">📷 สแกน QR Code</a>
+        <a href="student.html">👨‍🎓 ข้อมูลนักเรียน</a>
+        <a href="history.html">📋 ประวัติการเข้าแถว</a>
+    </div>
+</main>
+
+<footer>
+    © 2026 ระบบเช็คชื่อเข้าแถว
+</footer>
+
+</body>
+</html>
