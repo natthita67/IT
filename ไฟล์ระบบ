@@ -1,0 +1,8 @@
+attendance-system/
+│
+├── index.html
+├── scan.html
+├── history.html
+├── student.html
+├── style.css
+└── script.js
