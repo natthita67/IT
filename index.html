@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เข้าสู่ระบบ - ระบบเช็กชื่อเข้าแถว</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section class="login-wrap">
+    <form id="login-form" class="login-card">
+      <h1>ระบบเช็กชื่อเข้าแถว</h1>
+      <p class="muted" style="text-align:center;">
+        Admin: admin@school.local / 123456<br />
+        ครูเวร: teacher@school.local / 123456
+      </p>
+      <label>อีเมล <input id="login-email" type="email" value="admin@school.local" required /></label>
+      <label>รหัสผ่าน <input id="login-password" type="password" value="123456" required /></label>
+      <button type="submit" class="btn primary">เข้าสู่ระบบ</button>
+      <p id="login-error" class="error"></p>
+    </form>
+  </section>
+  <script src="app.js"></script>
+  <script>
+    if (getCurrentUser()) window.location.href = 'dashboard.html';
+    document.getElementById('login-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const db = getDB();
+      const email = document.getElementById('login-email').value.trim();
+      const pass = document.getElementById('login-password').value;
+      const found = db.users.find(u => u.email === email && u.password === pass);
+      if (!found) {
+        document.getElementById('login-error').textContent = 'อีเมลหรือรหัสผ่านไม่ถูกต้อง';
+        return;
+      }
+      if (!found.active) {
+        document.getElementById('login-error').textContent = 'บัญชีนี้ถูกระงับการใช้งาน';
+        return;
+      }
+      sessionStorage.setItem(SESSION_KEY, String(found.id));
+      window.location.href = 'dashboard.html';
+    });
+  </script>
+</body>
+</html>
